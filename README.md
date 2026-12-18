@@ -219,6 +219,18 @@ Jalankan dari root folder proyek:
 python evaluation/evaluate.py
 ```
 
+Evaluasi Fixed-Size Chunking:
+
+```bash
+python evaluation/evaluate.py --collection default --retrieval dense --top-k 5
+```
+
+Evaluasi Recursive Chunking:
+
+```bash
+python evaluation/evaluate.py --collection uas_recursive --retrieval dense --top-k 5
+```
+
 Konfigurasi Dense Retrieval:
 
 ```bash
