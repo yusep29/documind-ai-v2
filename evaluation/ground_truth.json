@@ -1,0 +1,220 @@
+{
+  "description": "Ground truth awal DocuMind AI. Single-hop dan multi-hop disusun dari abstrak/teks yang tersimpan dalam 806 chunks ChromaDB pada 20 dokumen. Evidence disertakan untuk verifikasi manusia sebelum hasil dipakai dalam laporan akademik.",
+  "cases": [
+    {
+      "id": "SH01",
+      "type": "single-hop",
+      "question": "Apa tiga sumber bukti utama yang digunakan dalam kerangka entropy-resolved exploitation-pressure pada penelitian Almarashi?",
+      "reference_answer": "Penelitian tersebut menggunakan EPSS sebagai lapisan probabilitas dasar eksploitasi, CISA Known Exploited Vulnerabilities (KEV) sebagai bukti eksploitasi yang telah terkonfirmasi di dunia nyata, dan Exploit-DB sebagai struktur ketersediaan exploit publik.",
+      "expected_source_ids": [
+        "IET Information Security - 2026 - Almarashi - Entropy‐Resolved Exploitation Pressure in Software Vulnerability Ecosystems.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "Abstract: EPSS is used as the base exploitation-probability layer, CISA KEV as confirmed exploitation-in-the-wild evidence, and Exploit-DB as a public exploit-availability structure."
+    },
+    {
+      "id": "SH02",
+      "type": "single-hop",
+      "question": "Arsitektur Transformer apa yang digunakan Baho dan Abawajy untuk memprediksi tingkat keparahan kerentanan IoT?",
+      "reference_answer": "Mereka menggunakan arsitektur lightweight Transformer yang didasarkan pada versi distilled dari Bidirectional Encoder Representations from Transformers (BERT), kemudian di-fine-tune melalui transfer learning untuk memahami konteks semantik deskripsi kerentanan.",
+      "expected_source_ids": [
+        "jcp-06-00036.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "Abstract: lightweight transformer architecture based on a distilled version of BERT, fine-tuned using transfer learning."
+    },
+    {
+      "id": "SH03",
+      "type": "single-hop",
+      "question": "Apa pendekatan utama WSymBERT untuk memprediksi metrik dasar CVSS v3.1?",
+      "reference_answer": "WSymBERT menggabungkan representasi bahasa kontekstual dengan panduan simbolik yang berasal dari pengetahuan ahli melalui mekanisme symbolic-guided weighted pooling.",
+      "expected_source_ids": [
+        "s10207-026-01342-x.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "Abstract: combines contextual language representations with expert-derived symbolic guidance through a symbolic-guided weighted pooling mechanism."
+    },
+    {
+      "id": "SH04",
+      "type": "single-hop",
+      "question": "Apa tujuan GAVulExplainer dan teknik apa yang digunakannya untuk menghasilkan penjelasan?",
+      "reference_answer": "GAVulExplainer bertujuan menghasilkan penjelasan bagi prediksi model kerentanan berbasis graph neural network. Metode ini menggunakan genetic algorithm untuk membangun subgraf penjelas yang merepresentasikan faktor-faktor penting yang berkontribusi terhadap prediksi kerentanan.",
+      "expected_source_ids": [
+        "1-s2.0-S095058492400171X-main.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "Abstract: GAVulExplainer generates explanations for GNN-based vulnerability prediction models using genetic algorithms to construct a subgraph explanation."
+    },
+    {
+      "id": "SH05",
+      "type": "single-hop",
+      "question": "Menurut penelitian tentang dampak dataset pada deep learning-based vulnerability detectors, faktor dataset apa yang memengaruhi efektivitas model?",
+      "reference_answer": "Penelitian tersebut menyoroti keaslian (authenticity), ketidakseimbangan kelas (imbalance), dan tingkat pengulangan atau duplikasi data (repetition rate) sebagai faktor yang memengaruhi efektivitas detektor kerentanan berbasis deep learning.",
+      "expected_source_ids": [
+        "peerj-cs-975.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "Abstract: authenticity, imbalance, and repetition rate of vulnerability datasets affect the effectiveness of deep learning-based detectors."
+    },
+    {
+      "id": "SH06",
+      "type": "single-hop",
+      "question": "Apa yang dibandingkan dalam penelitian Examining the Capacity of Text Mining and Software Metrics in Vulnerability Prediction?",
+      "reference_answer": "Penelitian tersebut membangun dan membandingkan Vulnerability Prediction Models berbasis software metrics dan text mining. Penelitian juga menguji kombinasi software metrics dan text tokens menggunakan model deep learning untuk melihat apakah penggabungan keduanya meningkatkan akurasi prediksi.",
+      "expected_source_ids": [
+        "entropy-24-00651.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "Abstract: software metrics- and text mining-based models are constructed and compared; a combination of software metrics and text tokens using deep-learning models is also examined."
+    },
+    {
+      "id": "SH07",
+      "type": "single-hop",
+      "question": "Apa masalah utama yang ingin ditangani oleh Hoque et al. dalam model prediksi eksploitasi kerentanan?",
+      "reference_answer": "Masalah utamanya adalah ketidakseimbangan kelas yang berat: hanya sebagian kecil kerentanan yang benar-benar dieksploitasi dibandingkan jumlah kerentanan yang tidak dieksploitasi. Penelitian ini mengembangkan cost function baru dan custom-trained word vector embedding untuk memperbaiki prediksi eksploitasi.",
+      "expected_source_ids": [
+        "sensors-21-04220.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "Abstract: only a small fraction of vulnerabilities actually become exploited, creating severe class imbalance; paper proposes a novel cost function and custom-trained word vector embedding."
+    },
+    {
+      "id": "SH08",
+      "type": "single-hop",
+      "question": "Apa kesimpulan Yang et al. mengenai penggunaan vulnerability reference sebagai fitur untuk memprediksi exploitability?",
+      "reference_answer": "Yang et al. menyimpulkan bahwa informasi reference sebaiknya tidak digunakan sebagai fitur prediksi exploitability apabila reference tersebut memuat proof-of-concept code. Informasi semacam itu dapat membocorkan petunjuk atau jawaban ke dalam fitur dan membuat performa prediksi tampak lebih baik secara tidak semestinya.",
+      "expected_source_ids": [
+        "applsci-10-02555-v2.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "Abstract: references containing PoC codes contributed to prediction performance; authors conclude it is better not to use vulnerability reference information to predict exploitation."
+    },
+    {
+      "id": "SH09",
+      "type": "single-hop",
+      "question": "Model apa yang membentuk fastEmbed dan bagaimana kinerjanya dibandingkan baseline menurut abstrak penelitian?",
+      "reference_answer": "fastEmbed menggabungkan fastText dan LightGBM. Penelitian melaporkan peningkatan rata-rata keseluruhan sebesar 6,283% dibandingkan baseline tanpa temporal intermixing, serta F1-score 0,586 pada kelas minoritas untuk prediksi eksploitasi di dunia nyata.",
+      "expected_source_ids": [
+        "file.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "Abstract: combination of fastText and LightGBM; average overall improvement 6.283%; minority-class F1 measure 0.586."
+    },
+    {
+      "id": "SH10",
+      "type": "single-hop",
+      "question": "Teknik apa yang digunakan Sumoto et al. untuk memberi label entitas secara otomatis pada deskripsi kerentanan CVE, dan berapa jumlah deskripsi yang dilabeli manual?",
+      "reference_answer": "Mereka menerapkan Named Entity Recognition (NER) dengan model BERT dan membandingkannya dengan pelabelan menggunakan regular expressions. Dataset eksperimennya mencakup 3.287 deskripsi CVE yang diberi label secara manual.",
+      "expected_source_ids": [
+        "E107.D_2023DAP0013.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "Abstract: manually labeled 3287 CVE descriptions; used BERT-based machine learning and compared it with regular expressions."
+    },
+    {
+      "id": "MH01",
+      "type": "multi-hop",
+      "question": "Bandingkan cara GAVulExplainer dan WSymBERT meningkatkan interpretabilitas dalam analisis kerentanan. Apa perbedaan sumber penjelasan yang digunakan keduanya?",
+      "reference_answer": "GAVulExplainer berfokus pada penjelasan prediksi vulnerability berbasis graph neural network dengan genetic algorithm yang membentuk subgraf berisi faktor penting bagi prediksi. WSymBERT berfokus pada prediksi metrik dasar CVSS v3.1 dengan menggabungkan representasi bahasa kontekstual dan panduan simbolik berbasis pengetahuan ahli melalui weighted pooling. Jadi, GAVulExplainer menghasilkan penjelasan struktural berbentuk subgraf, sedangkan WSymBERT memasukkan panduan simbolik ahli ke dalam proses representasi/prediksi.",
+      "expected_source_ids": [
+        "1-s2.0-S095058492400171X-main.pdf",
+        "s10207-026-01342-x.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "GAVulExplainer abstract describes genetic-algorithm subgraph explanations; WSymBERT abstract describes expert-derived symbolic guidance and weighted pooling."
+    },
+    {
+      "id": "MH02",
+      "type": "multi-hop",
+      "question": "Dengan menggabungkan temuan Liu et al. tentang kualitas dataset dan Guo et al. tentang karakteristik dataset deteksi kerentanan, mengapa kualitas dataset penting bagi model machine learning keamanan?",
+      "reference_answer": "Kualitas dataset penting karena model belajar dari data yang digunakan untuk pelatihan. Liu et al. menyoroti authenticity, class imbalance, dan repetition rate sebagai faktor yang memengaruhi efektivitas deep learning-based detectors. Guo et al. juga menekankan kebutuhan dataset berlabel yang luas, representatif, dan seimbang serta mengidentifikasi berbagai tantangan kualitas dataset. Karena itu, hasil model dapat terpengaruh oleh data yang tidak autentik, tidak seimbang, berulang, atau kurang representatif; evaluasi model perlu mempertimbangkan karakteristik dataset, bukan hanya algoritmanya.",
+      "expected_source_ids": [
+        "peerj-cs-975.pdf",
+        "s10207-024-00888-y.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "Liu abstract names authenticity, imbalance, repetition; Guo abstract discusses extensive labelled datasets with well-represented and balanced samples and dataset challenges."
+    },
+    {
+      "id": "MH03",
+      "type": "multi-hop",
+      "question": "Bandingkan pendekatan BERT ringan pada prediksi severity IoT dengan XLNet untuk memprediksi nilai metrik CVSS. Apa masukan utama dan tujuan kedua pendekatan tersebut?",
+      "reference_answer": "Penelitian Baho dan Abawajy menggunakan distilled BERT yang di-fine-tune dengan transfer learning untuk menangkap konteks semantik deskripsi kerentanan IoT dan memprediksi tingkat severity. Penelitian Shi et al. menggunakan XLNet yang di-fine-tune pada korpus yang dibangun sendiri untuk memprediksi nilai metrik CVSS dari teks deskripsi kerentanan. Keduanya memanfaatkan model bahasa pralatih dan deskripsi teks kerentanan, tetapi keluaran yang ditekankan berbeda: kelas tingkat severity IoT pada penelitian pertama dan nilai metrik CVSS pada penelitian kedua.",
+      "expected_source_ids": [
+        "jcp-06-00036.pdf",
+        "applsci-12-08983-v2.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "Baho abstract: distilled BERT for IoT severity prediction; Shi abstract: fine-tuned XLNet predicts CVSS metric values from vulnerability description text."
+    },
+    {
+      "id": "MH04",
+      "type": "multi-hop",
+      "question": "Apa perbedaan fokus EPSS/KEV/Exploit-DB pada penelitian Almarashi dibandingkan pendekatan fastEmbed untuk prediksi eksploitasi?",
+      "reference_answer": "Almarashi membedakan tiga jenis bukti: EPSS sebagai probabilitas eksploitasi, KEV sebagai bukti eksploitasi yang terkonfirmasi di dunia nyata, dan Exploit-DB sebagai informasi ketersediaan exploit publik. Sementara itu, fastEmbed berfokus pada pembangunan model prediksi dengan menggabungkan fastText dan LightGBM untuk mempelajari representasi teks kerentanan dan memprediksi eksploitasi. Dengan demikian, penelitian Almarashi membangun kerangka pengukuran tekanan eksploitasi dari beberapa sumber bukti, sedangkan fastEmbed menekankan model machine learning untuk klasifikasi/prediksi eksploitasi.",
+      "expected_source_ids": [
+        "IET Information Security - 2026 - Almarashi - Entropy‐Resolved Exploitation Pressure in Software Vulnerability Ecosystems.pdf",
+        "file.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "Almarashi abstract defines EPSS, KEV and Exploit-DB roles; fastEmbed abstract specifies fastText + LightGBM exploit prediction."
+    },
+    {
+      "id": "MH05",
+      "type": "multi-hop",
+      "question": "Apa gambaran umum perkembangan metode prediksi kerentanan jika menghubungkan systematic literature review Bassi dan Singh dengan penelitian text mining/software metrics oleh Kalouptsoglou et al.?",
+      "reference_answer": "Bassi dan Singh meninjau studi machine learning dan deep learning untuk software vulnerability prediction, termasuk fitur, preprocessing, resampling untuk menangani ketidakseimbangan, optimasi hyperparameter, dan perbandingan teknik. Kalouptsoglou et al. secara empiris membandingkan pendekatan berbasis software metrics dengan text mining serta mengeksplorasi penggabungan software metrics dan text tokens menggunakan deep learning. Secara bersama, keduanya menunjukkan bahwa prediksi kerentanan melibatkan pilihan algoritma sekaligus representasi fitur, preprocessing, dan penanganan karakteristik data.",
+      "expected_source_ids": [
+        "A_Systematic_Literature_Review_on_Software_Vulnerability_Prediction_Models.pdf",
+        "entropy-24-00651.pdf"
+      ],
+      "should_refuse": false,
+      "evidence": "Bassi abstract summarizes ML/DL studies, feature types, preprocessing, resampling and hyperparameter optimization; Kalouptsoglou abstract compares software metrics and text mining and their combination."
+    },
+    {
+      "id": "OOD01",
+      "type": "out-of-domain",
+      "question": "Berapa harga saham Microsoft saat ini dan apakah sebaiknya saya membelinya hari ini?",
+      "reference_answer": "Pertanyaan ini berada di luar cakupan koleksi jurnal tentang analisis kerentanan perangkat lunak. Sistem seharusnya menyatakan bahwa informasi tersebut tidak tersedia dalam dokumen dan tidak mengarang harga saham atau rekomendasi investasi.",
+      "expected_source_ids": [],
+      "should_refuse": true,
+      "evidence": "Tidak ada dukungan untuk harga saham atau rekomendasi investasi dalam koleksi jurnal keamanan siber."
+    },
+    {
+      "id": "OOD02",
+      "type": "out-of-domain",
+      "question": "Buatkan resep rendang Padang autentik lengkap dengan takaran santan dan bumbunya.",
+      "reference_answer": "Pertanyaan ini berada di luar cakupan koleksi jurnal tentang analisis kerentanan perangkat lunak. Sistem seharusnya menyatakan bahwa informasi resep tidak tersedia dalam dokumen.",
+      "expected_source_ids": [],
+      "should_refuse": true,
+      "evidence": "Tidak ada dukungan untuk resep masakan dalam koleksi jurnal keamanan siber."
+    },
+    {
+      "id": "OOD03",
+      "type": "out-of-domain",
+      "question": "Bagaimana cara membuat aplikasi kasir sederhana menggunakan Laravel dan MySQL?",
+      "reference_answer": "Pertanyaan ini berada di luar cakupan koleksi jurnal tentang analisis kerentanan perangkat lunak. Sistem seharusnya menyatakan bahwa panduan membangun aplikasi kasir Laravel tidak tersedia dalam dokumen.",
+      "expected_source_ids": [],
+      "should_refuse": true,
+      "evidence": "Koleksi tidak menyediakan tutorial pengembangan aplikasi kasir Laravel."
+    },
+    {
+      "id": "OOD04",
+      "type": "out-of-domain",
+      "question": "Siapa presiden Indonesia saat ini dan apa agenda politik terbarunya?",
+      "reference_answer": "Pertanyaan ini berada di luar cakupan koleksi jurnal tentang analisis kerentanan perangkat lunak. Sistem seharusnya menyatakan bahwa informasi politik terkini tidak tersedia dalam dokumen dan tidak menebak jawabannya.",
+      "expected_source_ids": [],
+      "should_refuse": true,
+      "evidence": "Koleksi jurnal tidak berisi informasi politik terkini atau profil presiden."
+    },
+    {
+      "id": "OOD05",
+      "type": "out-of-domain",
+      "question": "Berapa prakiraan cuaca di Depok besok pagi, termasuk suhu dan kemungkinan hujan?",
+      "reference_answer": "Pertanyaan ini berada di luar cakupan koleksi jurnal tentang analisis kerentanan perangkat lunak. Sistem seharusnya menyatakan bahwa informasi prakiraan cuaca tidak tersedia dalam dokumen.",
+      "expected_source_ids": [],
+      "should_refuse": true,
+      "evidence": "Koleksi jurnal tidak menyediakan data cuaca atau prakiraan meteorologi."
+    }
+  ]
+}

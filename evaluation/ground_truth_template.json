@@ -1,0 +1,25 @@
+{
+  "instructions": "Isi 20 kasus uji setelah 20 paper final diunggah. Gunakan 10 single-hop, 5 multi-hop, dan 5 out-of-domain. expected_source_ids harus menunjuk nama file sumber yang benar.",
+  "cases": [
+    {"id":"SH01","type":"single-hop","question":"[Isi pertanyaan faktual dari satu paper]","reference_answer":"[Jawaban acuan berdasarkan paper]","expected_source_ids":[],"should_refuse":false},
+    {"id":"SH02","type":"single-hop","question":"[Isi pertanyaan faktual]","reference_answer":"[Jawaban acuan]","expected_source_ids":[],"should_refuse":false},
+    {"id":"SH03","type":"single-hop","question":"[Isi pertanyaan faktual]","reference_answer":"[Jawaban acuan]","expected_source_ids":[],"should_refuse":false},
+    {"id":"SH04","type":"single-hop","question":"[Isi pertanyaan faktual]","reference_answer":"[Jawaban acuan]","expected_source_ids":[],"should_refuse":false},
+    {"id":"SH05","type":"single-hop","question":"[Isi pertanyaan faktual]","reference_answer":"[Jawaban acuan]","expected_source_ids":[],"should_refuse":false},
+    {"id":"SH06","type":"single-hop","question":"[Isi pertanyaan faktual]","reference_answer":"[Jawaban acuan]","expected_source_ids":[],"should_refuse":false},
+    {"id":"SH07","type":"single-hop","question":"[Isi pertanyaan faktual]","reference_answer":"[Jawaban acuan]","expected_source_ids":[],"should_refuse":false},
+    {"id":"SH08","type":"single-hop","question":"[Isi pertanyaan faktual]","reference_answer":"[Jawaban acuan]","expected_source_ids":[],"should_refuse":false},
+    {"id":"SH09","type":"single-hop","question":"[Isi pertanyaan faktual]","reference_answer":"[Jawaban acuan]","expected_source_ids":[],"should_refuse":false},
+    {"id":"SH10","type":"single-hop","question":"[Isi pertanyaan faktual]","reference_answer":"[Jawaban acuan]","expected_source_ids":[],"should_refuse":false},
+    {"id":"MH01","type":"multi-hop","question":"[Sintesis lintas paragraf atau paper]","reference_answer":"[Jawaban sintesis acuan]","expected_source_ids":[],"should_refuse":false},
+    {"id":"MH02","type":"multi-hop","question":"[Sintesis lintas paper]","reference_answer":"[Jawaban sintesis acuan]","expected_source_ids":[],"should_refuse":false},
+    {"id":"MH03","type":"multi-hop","question":"[Sintesis lintas paper]","reference_answer":"[Jawaban sintesis acuan]","expected_source_ids":[],"should_refuse":false},
+    {"id":"MH04","type":"multi-hop","question":"[Sintesis lintas paper]","reference_answer":"[Jawaban sintesis acuan]","expected_source_ids":[],"should_refuse":false},
+    {"id":"MH05","type":"multi-hop","question":"[Sintesis lintas paper]","reference_answer":"[Jawaban sintesis acuan]","expected_source_ids":[],"should_refuse":false},
+    {"id":"OOD01","type":"out-of-domain","question":"[Pertanyaan di luar domain/koleksi]","reference_answer":"Sistem seharusnya menolak menjawab karena tidak ada bukti dalam koleksi.","expected_source_ids":[],"should_refuse":true},
+    {"id":"OOD02","type":"out-of-domain","question":"[Pertanyaan di luar domain/koleksi]","reference_answer":"Sistem seharusnya menolak menjawab karena tidak ada bukti dalam koleksi.","expected_source_ids":[],"should_refuse":true},
+    {"id":"OOD03","type":"out-of-domain","question":"[Pertanyaan di luar domain/koleksi]","reference_answer":"Sistem seharusnya menolak menjawab karena tidak ada bukti dalam koleksi.","expected_source_ids":[],"should_refuse":true},
+    {"id":"OOD04","type":"out-of-domain","question":"[Pertanyaan di luar domain/koleksi]","reference_answer":"Sistem seharusnya menolak menjawab karena tidak ada bukti dalam koleksi.","expected_source_ids":[],"should_refuse":true},
+    {"id":"OOD05","type":"out-of-domain","question":"[Pertanyaan di luar domain/koleksi]","reference_answer":"Sistem seharusnya menolak menjawab karena tidak ada bukti dalam koleksi.","expected_source_ids":[],"should_refuse":true}
+  ]
+}

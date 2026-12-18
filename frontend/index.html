@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocuMind AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#778198;--line:#e8ecf3;--blue:#5267e8;--blue2:#eef0ff;--green:#15976b;--shadow:0 8px 30px #18264a0a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;height:100vh;overflow:hidden}
+.app{display:grid;grid-template-columns:260px 1fr;height:100vh}.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 18px;display:flex;flex-direction:column;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font:800 20px Manrope}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#6578f5,#394bc6);display:grid;place-items:center;color:white;font-size:19px}
+.navtitle{font-size:10px;font-weight:700;color:#a0a8b8;letter-spacing:1.3px;margin:4px 10px 8px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{border:0;background:none;text-align:left;padding:11px 12px;border-radius:10px;color:#647087;font:600 13px 'DM Sans';cursor:pointer}.nav button.active,.nav button:hover{background:var(--blue2);color:var(--blue)}
+.side-bottom{margin-top:auto;background:#f7f8fc;border:1px solid var(--line);border-radius:13px;padding:13px;font-size:12px}.status{display:flex;align-items:center;gap:7px;color:var(--green);font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:#19b47e}
+.main{display:flex;flex-direction:column;min-width:0}.topbar{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.topbar h1{font:700 17px Manrope;margin:0}.topmeta{font-size:12px;color:var(--muted)}.workspace{padding:26px 30px;overflow:auto;flex:1}
+.grid{display:grid;grid-template-columns:minmax(260px,0.9fr) 10px minmax(320px,1.1fr);gap:12px;max-width:1500px;margin:auto;align-items:stretch}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px}.card h2{font:700 15px Manrope;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin-bottom:18px}
+.drop{border:1.5px dashed #cbd2e5;border-radius:13px;background:#fafbff;padding:27px 15px;text-align:center;cursor:pointer}.drop:hover{border-color:var(--blue);background:#f7f8ff}.drop .glyph{font-size:28px;color:var(--blue)}.drop strong{display:block;font-size:13px;margin:8px}.drop span{font-size:11px;color:var(--muted)}
+input,select{font:13px 'DM Sans';border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:white;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--blue)}
+.row{display:flex;gap:9px;align-items:center}.row input{flex:1;min-width:0}.btn{border:0;background:var(--blue);color:white;padding:10px 14px;border-radius:9px;font:600 12px 'DM Sans';cursor:pointer}.btn:disabled{opacity:.5;cursor:wait}.btn.light{background:var(--blue2);color:var(--blue)}.collection{margin-top:15px}
+.doclist{display:flex;flex-direction:column;gap:9px}.doc{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:11px}.fileicon{width:34px;height:36px;border-radius:9px;background:#fff0ef;color:#dc625c;display:grid;place-items:center;font-size:11px;font-weight:700}.docinfo{flex:1;min-width:0}.docinfo strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.docinfo span{font-size:10px;color:var(--muted)}.delete{border:0;background:none;color:#a2aabd;cursor:pointer;font-size:17px}
+.chatcard{display:flex;flex-direction:column;min-height:560px}.chathead{display:flex;justify-content:space-between;align-items:center}.chatlog{flex:1;min-height:350px;max-height:520px;overflow:auto;padding:12px 2px;display:flex;flex-direction:column;gap:15px}.welcome{text-align:center;margin:auto;max-width:300px;color:var(--muted);font-size:12px;line-height:1.7}.welcome .orb{font-size:35px;margin-bottom:9px}.bubble{max-width:88%;padding:12px 14px;border-radius:13px;font-size:12px;line-height:1.65;white-space:pre-wrap}.user{align-self:flex-end;background:var(--blue);color:white;border-bottom-right-radius:4px}.assistant{align-self:flex-start;background:#f3f5fa;color:#29334a;border-bottom-left-radius:4px}.sources{font-size:10px;color:#68738b;margin-top:9px;border-top:1px solid #e1e5ee;padding-top:8px}.source{margin-top:5px}.chatinput{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:15px}.chatinput input{flex:1}.hint{font-size:10px;color:#9aa2b2;margin-top:9px}
+.toast{position:fixed;bottom:20px;right:20px;background:#172033;color:white;padding:12px 16px;border-radius:10px;font-size:12px;display:none;z-index:10}
+@media(max-width:850px){.app{grid-template-columns:68px 1fr}.sidebar{padding:18px 10px;align-items:center}.brand span,.navtitle,.nav button span,.side-bottom{display:none}.nav button{font-size:0}.nav button:first-letter{font-size:17px}.grid{grid-template-columns:1fr}.topbar{padding:0 16px}.workspace{padding:16px}.chatcard{min-height:500px}}
+
+/* DocuMind compact loading indicator */
+#documind-thinking {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-self: flex-start !important;
+    align-items: center !important;
+    gap: 11px !important;
+    width: auto !important;
+    max-width: 88% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 11px 14px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #e5e9f4 !important;
+    border-radius: 13px 13px 13px 4px !important;
+    background: #f3f5fa !important;
+    color: #29334a !important;
+    white-space: normal !important;
+}
+#documind-thinking .dm-orb {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    color: #fff;
+    font-size: 17px;
+    background: linear-gradient(135deg,#7183ff,#485bd8);
+}
+#documind-thinking .dm-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+#documind-thinking .dm-title {
+    color: #25304a;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+#documind-thinking .dm-stage {
+    color: #75809a;
+    font-size: 11px;
+    line-height: 1.35;
+}
+#documind-thinking .dm-dots {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 4px;
+    margin-left: 3px;
+}
+#documind-thinking .dm-dots i {
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #6578ed;
+    animation: dmDotBounce 1.1s ease-in-out infinite;
+}
+#documind-thinking .dm-dots i:nth-child(2) { animation-delay: .15s; }
+#documind-thinking .dm-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dmDotBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+    30% { transform: translateY(-4px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #documind-thinking .dm-dots i { animation: none; }
+}
+
+
+/* Resizable split between Document Library and AI Assistant */
+.resize-handle {
+    position: relative;
+    width: 10px;
+    min-height: 100%;
+    cursor: col-resize;
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    outline: none;
+}
+.resize-handle::before {
+    content: "";
+    width: 3px;
+    height: 48px;
+    border-radius: 5px;
+    background: #d8deed;
+    transition: background .15s, height .15s;
+}
+.resize-handle:hover::before,
+.resize-handle:focus-visible::before,
+.resize-handle.dragging::before {
+    background: #7183ff;
+    height: 68px;
+}
+body.is-resizing {
+    cursor: col-resize !important;
+    user-select: none !important;
+}
+body.is-resizing * {
+    cursor: col-resize !important;
+    user-select: none !important;
+}
+@media(max-width:850px) {
+    .grid {
+        grid-template-columns: minmax(0,1fr) !important;
+        gap: 16px;
+    }
+    .resize-handle { display: none; }
+}
+
+
+/* Scroll fixes: keep the workspace and document list independently scrollable. */
+html, body { min-height: 0; }
+.app { height: 100vh; height: 100dvh; min-height: 0; }
+.main { min-height: 0; overflow: hidden; }
+.workspace { min-height: 0; overscroll-behavior: contain; }
+.grid { min-height: 0; }
+#knowledgePanel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: calc(100dvh - 126px);
+    max-height: calc(100dvh - 126px);
+    overflow: hidden;
+}
+#knowledgePanel .doclist {
+    flex: 1 1 auto;
+    min-height: 100px;
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2px 5px 2px 0;
+    scrollbar-gutter: stable;
+}
+#knowledgePanel .doclist::-webkit-scrollbar,
+.chatlog::-webkit-scrollbar { width: 8px; }
+#knowledgePanel .doclist::-webkit-scrollbar-thumb,
+.chatlog::-webkit-scrollbar-thumb {
+    background: #cbd2e2;
+    border-radius: 8px;
+}
+#knowledgePanel .doclist::-webkit-scrollbar-track,
+.chatlog::-webkit-scrollbar-track { background: transparent; }
+@media(max-width:850px) {
+    .main { overflow: auto; }
+    .workspace { overflow: visible; }
+    #knowledgePanel {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+    #knowledgePanel .doclist {
+        flex: initial;
+        max-height: 48vh;
+        min-height: 100px;
+        overflow-y: auto;
+    }
+}
+@media(max-height:700px) and (min-width:851px) {
+    #knowledgePanel { height: calc(100dvh - 104px); max-height: calc(100dvh - 104px); }
+}
+
+
+/* Collapsible upload and configuration controls */
+.library-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.library-heading h2{margin:0 0 5px}
+.library-toggle{flex:0 0 auto;border:1px solid var(--line);background:#f7f8fc;color:var(--blue);border-radius:9px;padding:8px 10px;font:600 11px 'DM Sans';cursor:pointer}
+.library-toggle:hover{background:var(--blue2)}
+#uploadControls{overflow:hidden;max-height:900px;opacity:1;transition:max-height .25s ease,opacity .2s ease}
+#knowledgePanel.controls-collapsed #uploadControls{max-height:0;opacity:0;pointer-events:none}
+.uploaded-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 12px}
+.uploaded-count{display:inline-flex;align-items:center;border-radius:20px;padding:4px 9px;background:var(--blue2);color:var(--blue);font-size:10px;font-weight:700;margin-left:6px}
+@media(prefers-reduced-motion:reduce){#uploadControls{transition:none}}
+
+
+/* Keep the expanded upload form at its natural height; only the document list scrolls. */
+#knowledgePanel { min-height: 560px; }
+#knowledgePanel > .library-heading { flex: 0 0 auto; }
+#knowledgePanel #uploadControls {
+    flex: 0 0 auto;
+    flex-shrink: 0;
+    max-height: 900px;
+    overflow: visible;
+}
+#knowledgePanel.controls-collapsed #uploadControls {
+    flex: 0 0 0;
+    max-height: 0;
+    overflow: hidden;
+}
+#knowledgePanel .uploaded-heading {
+    flex: 0 0 auto;
+    margin-top: 18px;
+}
+#knowledgePanel .doclist {
+    flex: 1 1 0;
+    min-height: 150px;
+    max-height: none;
+    overflow-y: auto;
+}
+@media(max-width:850px) {
+    #knowledgePanel { min-height: 0; height: auto; }
+    #knowledgePanel #uploadControls { flex: 0 0 auto; }
+    #knowledgePanel .doclist { flex: 0 1 auto; max-height: 45vh; min-height: 120px; }
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">✳</div><span>DocuMind <small style="font-size:9px;color:#8791a5">2.0</small></span></div>
+ <div style="width:100%">
+  <div class="navtitle">WORKSPACE</div>
+  <div class="nav">
+   <button class="active" onclick="showSection('knowledge')">▦ &nbsp; <span>Knowledge Base</span></button>
+   <button onclick="showSection('chat')">◉ &nbsp; <span>AI Assistant</span></button>
+  </div>
+ </div>
+ <div class="side-bottom"><div class="status"><i class="dot"></i> Local AI Workspace</div><p style="color:#8791a5;line-height:1.5;margin:8px 0 0">Dokumen diproses di perangkat lokalmu.</p></div>
+</aside>
+<main class="main">
+ <header class="topbar"><h1 id="pageTitle">Knowledge Base</h1><div class="topmeta" id="modelStatus">Memeriksa koneksi AI...</div></header>
+ <div class="workspace">
+  <div class="grid">
+   <section class="card" id="knowledgePanel">
+    <div class="library-heading">
+     <div><h2>Document Library</h2><div class="sub" style="margin:0">Kelola dokumen sebagai sumber pengetahuan AI.</div></div>
+     <button class="library-toggle" id="uploadToggle" type="button" aria-expanded="true" onclick="toggleUploadControls()">Sembunyikan −</button>
+    </div>
+    <div id="uploadControls">
+    <div class="drop" onclick="document.getElementById('fileInput').click()">
+     <div class="glyph">⇧</div><strong>Drop files here or browse</strong><span>PDF, DOCX, TXT, CSV · Maksimal 25 MB per file</span>
+     <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.csv" multiple hidden onchange="uploadFiles(this.files)">
+    </div>
+    <div class="collection">
+     <div class="sub" style="margin:15px 0 7px">Knowledge collection</div>
+     <div class="row"><select id="collectionSelect" onchange="loadDocuments()" style="flex:1"><option value="default">default</option></select><input id="newCollection" placeholder="Nama collection"><button class="btn light" onclick="createCollection()">+ Add</button></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+     <label class="sub">Chunking saat upload<br><select id="chunkingSelect" style="margin-top:5px;padding:8px;border:1px solid var(--line);border-radius:8px"><option value="fixed">Fixed-size</option><option value="recursive">Recursive</option></select></label>
+     <label class="sub">Retrieval saat chat<br><select id="retrievalSelect" style="margin-top:5px;padding:8px;border:1px solid var(--line);border-radius:8px"><option value="dense">Dense vector</option><option value="hybrid">Hybrid (Dense + BM25)</option></select></label>
+     <label class="sub" style="display:flex;align-items:center;gap:7px;padding-top:20px"><input id="rerankSelect" type="checkbox"> Cross-Encoder reranking</label>
+    </div>
+    </div>
+    <div class="uploaded-heading"><strong style="font-size:12px">Uploaded documents <span class="uploaded-count" id="uploadedCount">0 file</span></strong><button class="btn light" onclick="loadDocuments()">Refresh</button></div>
+    <div class="doclist" id="docList"><div class="sub">Belum ada dokumen.</div></div>
+   </section>
+   <div class="resize-handle" id="resizeHandle"
+        role="separator" aria-orientation="vertical"
+        aria-label="Ubah lebar Document Library dan AI Assistant"
+        tabindex="0" title="Geser untuk mengubah lebar panel"></div>
+   <section class="card chatcard" id="chatPanel">
+    <div class="chathead"><div><h2>AI Document Assistant</h2><div class="sub" style="margin:5px 0 0">Analisis dan bandingkan temuan dari jurnal penelitian.</div></div><span style="font-size:10px;color:#15976b">● RAG enabled</span></div>
+    <div class="chatlog" id="chatLog"><div class="welcome"><div class="orb">✧</div><strong style="color:#39445d">Halo! Saya DocuMind AI.</strong><br>Upload jurnal penelitian, lalu minta DocuMind mencari, membandingkan, dan menyintesis temuan berdasarkan sumber.</div></div>
+    <form class="chatinput" onsubmit="sendChat(event)"><input id="question" placeholder="Tanyakan sesuatu tentang dokumen..." autocomplete="off"><button class="btn" id="sendBtn">Kirim ↑</button></form>
+    <div class="hint">AI dapat membuat kesalahan. Periksa kutipan sumber untuk memvalidasi jawaban.</div>
+   </section>
+  </div>
+ </div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3500)}
+function collection(){return $('collectionSelect').value}
+function showSection(which){$('pageTitle').textContent=which==='chat'?'AI Assistant':'Knowledge Base';(which==='chat'?$ ('chatPanel'):$('knowledgePanel')).scrollIntoView({behavior:'smooth',block:'start'})}
+async function api(url,options={}){const r=await fetch(url,options);const d=await r.json();if(!r.ok)throw new Error(d.detail||'Request gagal');return d}
+async function checkHealth(){try{const d=await api('/api/health');$('modelStatus').textContent=d.ollama==='connected'?(d.model_available?'● Ollama connected · '+d.configured_model:'● Ollama connected · model belum tersedia'):'Ollama disconnected';$('modelStatus').style.color=d.ollama==='connected'?'#15976b':'#c35b55'}catch{$('modelStatus').textContent='Backend unavailable'}}
+async function loadCollections(){try{const d=await api('/api/collections');const names=['default',...d.collections.filter(x=>x!=='default')];$('collectionSelect').innerHTML=names.map(n=>`<option>${escapeHtml(n)}</option>`).join('');}catch(e){toast(e.message)}}
+async function createCollection(){const name=$('newCollection').value.trim();if(!name)return;try{await api('/api/collections',{method:'POST',body:new URLSearchParams({name})});$('newCollection').value='';await loadCollections();$('collectionSelect').value=name.toLowerCase().replace(/[^a-z0-9_-]/g,'-').slice(0,40);loadDocuments();toast('Collection dibuat')}catch(e){toast(e.message)}}
+function setUploadControlsCollapsed(collapsed){
+    $('knowledgePanel').classList.toggle('controls-collapsed', collapsed);
+    $('uploadToggle').textContent = collapsed ? 'Tampilkan + ' : 'Sembunyikan −';
+    $('uploadToggle').setAttribute('aria-expanded', String(!collapsed));
+    localStorage.setItem('documind-upload-controls-collapsed', String(collapsed));
+}
+function toggleUploadControls(){
+    const collapsed = $('knowledgePanel').classList.contains('controls-collapsed');
+    setUploadControlsCollapsed(!collapsed);
+}
+async function loadDocuments(){
+    try{
+        const d=await api('/api/documents?collection='+encodeURIComponent(collection()));
+        const docs=d.documents || [];
+        $('uploadedCount').textContent = docs.length + ' file';
+        $('docList').innerHTML=docs.length?docs.map(x=>`<div class="doc"><div class="fileicon">${escapeHtml(x.filename.split('.').pop().toUpperCase())}</div><div class="docinfo"><strong>${escapeHtml(x.filename)}</strong><span>${x.chunks} chunks · indexed</span></div><button class="delete" title="Hapus" onclick="removeDoc('${x.document_id}')">×</button></div>`).join(''):'<div class="sub">Belum ada dokumen di collection ini.</div>';
+        const saved = localStorage.getItem('documind-upload-controls-collapsed');
+        if(saved === null){
+            setUploadControlsCollapsed(docs.length > 0);
+        } else {
+            $('knowledgePanel').classList.toggle('controls-collapsed', saved === 'true');
+            $('uploadToggle').textContent = saved === 'true' ? 'Tampilkan + ' : 'Sembunyikan −';
+            $('uploadToggle').setAttribute('aria-expanded', String(saved !== 'true'));
+        }
+    }catch(e){
+        $('docList').innerHTML='<div class="sub">'+escapeHtml(e.message)+'</div>';
+        $('uploadedCount').textContent='— file';
+    }
+}
+async function uploadFiles(files){for(const file of files){const form=new FormData();form.append('file',file);form.append('collection',collection());form.append('chunking',$('chunkingSelect').value);toast('Memproses '+file.name+'...');try{const d=await api('/api/documents/upload',{method:'POST',body:form});toast(file.name+' berhasil diindeks ('+d.chunks+' chunks)')}catch(e){toast('Gagal: '+e.message)}}$('fileInput').value='';loadDocuments()}
+async function removeDoc(id){if(!confirm('Hapus dokumen ini dari knowledge base?'))return;try{await api('/api/documents/'+id+'?collection='+encodeURIComponent(collection()),{method:'DELETE'});loadDocuments();toast('Dokumen dihapus')}catch(e){toast(e.message)}}
+function addBubble(text,kind,sources=[]){const log=$('chatLog');const welcome=log.querySelector('.welcome');if(welcome)welcome.remove();const b=document.createElement('div');b.className='bubble '+kind;b.textContent=text;if(sources.length){const s=document.createElement('div');s.className='sources';s.textContent='Sumber yang digunakan:';sources.forEach(src=>{const x=document.createElement('div');x.className='source';x.textContent='• '+src.filename+(src.page?' · Halaman '+src.page:'')+' — '+src.excerpt;s.appendChild(x)});b.appendChild(s)}log.appendChild(b);log.scrollTop=log.scrollHeight;return b}
+function createThinkingIndicator(){
+    const log = $('chatLog');
+    const welcome = log.querySelector('.welcome');
+    if (welcome) welcome.remove();
+
+    const el = document.createElement('div');
+    el.id = 'documind-thinking';
+    el.innerHTML = `
+        <div class="dm-orb" aria-hidden="true">✧</div>
+        <div class="dm-copy">
+            <div class="dm-title">DocuMind sedang berpikir</div>
+            <div class="dm-stage" aria-live="polite">Menelusuri dokumen yang relevan</div>
+        </div>
+        <div class="dm-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    `;
+
+    const stages = [
+        'Menelusuri dokumen yang relevan',
+        'Mengumpulkan potongan informasi',
+        'Menghubungkan konteks dari dokumen',
+        'Menyusun jawaban dan referensi'
+    ];
+    let index = 0;
+    const label = el.querySelector('.dm-stage');
+    const timer = setInterval(() => {
+        index = (index + 1) % stages.length;
+        label.textContent = stages[index];
+    }, 2200);
+
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+
+    return {
+        element: el,
+        stop: () => clearInterval(timer)
+    };
+}
+
+async function sendChat(e){
+    e.preventDefault();
+    const q = $('question').value.trim();
+    if (!q) return;
+
+    $('question').value = '';
+    addBubble(q, 'user');
+
+    const pending = createThinkingIndicator();
+    $('sendBtn').disabled = true;
+
+    try {
+        const d = await api('/api/chat', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                question: q,
+                collection: collection(),
+                retrieval: $('retrievalSelect').value,
+                rerank: $('rerankSelect').checked
+            })
+        });
+
+        pending.stop();
+        pending.element.remove();
+        addBubble(d.answer, 'assistant', d.sources || []);
+    } catch (err) {
+        pending.stop();
+        pending.element.remove();
+        addBubble('Terjadi kesalahan: ' + err.message, 'assistant');
+    } finally {
+        $('sendBtn').disabled = false;
+    }
+}
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function setupResizablePanels() {
+    const grid = document.querySelector('.grid');
+    const handle = $('resizeHandle');
+    const library = $('knowledgePanel');
+    const chat = $('chatPanel');
+    if (!grid || !handle || !library || !chat) return;
+
+    const mobile = window.matchMedia('(max-width: 850px)');
+    const storageKey = 'documind-panel-split-v1';
+
+    function applySavedLayout() {
+        if (mobile.matches) {
+            grid.style.gridTemplateColumns = 'minmax(0,1fr)';
+            return;
+        }
+        const saved = Number(localStorage.getItem(storageKey));
+        const total = grid.clientWidth - 22;
+        if (Number.isFinite(saved) && saved >= 260 && saved <= total - 320) {
+            grid.style.gridTemplateColumns = `${saved}px 10px minmax(320px,1fr)`;
+        } else {
+            const left = Math.max(260, Math.min(total * 0.43, total - 320));
+            grid.style.gridTemplateColumns = `${left}px 10px minmax(320px,1fr)`;
+        }
+    }
+
+    let dragging = false;
+
+    handle.addEventListener('pointerdown', event => {
+        if (mobile.matches) return;
+        dragging = true;
+        handle.classList.add('dragging');
+        document.body.classList.add('is-resizing');
+        handle.setPointerCapture(event.pointerId);
+        event.preventDefault();
+    });
+
+    handle.addEventListener('pointermove', event => {
+        if (!dragging || mobile.matches) return;
+        const rect = grid.getBoundingClientRect();
+        const minLeft = 260;
+        const minRight = 320;
+        const maxLeft = grid.clientWidth - 22 - minRight;
+        const left = Math.max(minLeft, Math.min(event.clientX - rect.left, maxLeft));
+        grid.style.gridTemplateColumns = `${left}px 10px minmax(${minRight}px,1fr)`;
+        localStorage.setItem(storageKey, String(Math.round(left)));
+    });
+
+    function stopDragging() {
+        dragging = false;
+        handle.classList.remove('dragging');
+        document.body.classList.remove('is-resizing');
+    }
+
+    handle.addEventListener('pointerup', stopDragging);
+    handle.addEventListener('pointercancel', stopDragging);
+    handle.addEventListener('lostpointercapture', stopDragging);
+
+    handle.addEventListener('keydown', event => {
+        if (mobile.matches) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const current = library.getBoundingClientRect().width;
+        const delta = event.key === 'ArrowRight' ? 24 : -24;
+        const total = grid.clientWidth - 22;
+        const next = Math.max(260, Math.min(current + delta, total - 320));
+        grid.style.gridTemplateColumns = `${next}px 10px minmax(320px,1fr)`;
+        localStorage.setItem(storageKey, String(Math.round(next)));
+    });
+
+    applySavedLayout();
+    window.addEventListener('resize', applySavedLayout);
+}
+
+
+setupResizablePanels();
+checkHealth();loadCollections().then(loadDocuments);
+</script>
+</body>
+</html>

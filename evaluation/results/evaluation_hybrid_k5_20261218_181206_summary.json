@@ -1,0 +1,61 @@
+{
+  "project": "DocuMind AI",
+  "run_id": "evaluation_hybrid_k5_20261218_181206",
+  "started_at": "2026-12-18T18:12:06.756802+07:00",
+  "duration_seconds": 750.113,
+  "configuration": {
+    "collection": "default",
+    "retrieval": "hybrid",
+    "top_k": 5,
+    "rerank": false,
+    "ground_truth_file": "evaluation\\ground_truth.json"
+  },
+  "counts": {
+    "total": 20,
+    "completed": 19,
+    "skipped_placeholder": 0,
+    "failed": 1
+  },
+  "metrics": {
+    "mean_recall_at_5": 0.9,
+    "mean_context_precision_at_5": 0.7167,
+    "refusal_accuracy": 0.8947,
+    "faithfulness_mean_1_to_5": null,
+    "answer_relevance_mean_1_to_5": null,
+    "manual_scoring_note": "Faithfulness dan Answer Relevance belum dinilai otomatis. Isi kolom 1-5 pada CSV setelah meninjau jawaban dan bukti sumber."
+  },
+  "by_question_type": {
+    "multi-hop": {
+      "total": 5,
+      "completed": 5,
+      "skipped": 0,
+      "failed": 0,
+      "mean_recall_at_5": 0.7,
+      "mean_context_precision_at_5": 0.7667,
+      "refusal_accuracy": 1.0
+    },
+    "out-of-domain": {
+      "total": 5,
+      "completed": 4,
+      "skipped": 0,
+      "failed": 1,
+      "mean_recall_at_5": null,
+      "mean_context_precision_at_5": null,
+      "refusal_accuracy": 0.5
+    },
+    "single-hop": {
+      "total": 10,
+      "completed": 10,
+      "skipped": 0,
+      "failed": 0,
+      "mean_recall_at_5": 1.0,
+      "mean_context_precision_at_5": 0.6917,
+      "refusal_accuracy": 1.0
+    }
+  },
+  "metric_definitions": {
+    "recall_at_k": "Proporsi expected source PDF yang muncul pada top-K hasil retrieval (tingkat dokumen).",
+    "context_precision_at_k": "Proporsi nama PDF unik pada top-K yang termasuk expected_source_ids.",
+    "refusal_accuracy": "Proporsi kasus yang keputusan refusal-nya sesuai should_refuse."
+  }
+}

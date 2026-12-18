@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+storage/chroma/*
+storage/uploads/*
+evaluation/evaluation_results*.csv
